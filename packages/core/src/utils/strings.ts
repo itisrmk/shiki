@@ -2,7 +2,7 @@ import type { HighlighterGeneric, Position } from '@shikijs/types'
 import { splitLines } from '@shikijs/primitive'
 
 const RE_LANG_ATTR = /:?lang=["']([^"']+)["']/g
-const RE_CODE_FENCE = /(?:```|~~~)([\w-]+)/g
+const RE_CODE_FENCE = /(?:```|~~~)([\w#+-]+)/g
 const RE_LATEX_BEGIN = /\\begin\{([\w-]+)\}/g
 const RE_SCRIPT_LANG = /<script\s+(?:type|lang)=["']([^"']+)["']/gi
 // Matches a YAML/frontmatter block delimited by `---` at the very start of
@@ -94,7 +94,7 @@ export function guessEmbeddedLanguages(
   }
 
   // For markdown code blocks, support both ``` and ~~~ fences
-  // Matches: ```typescript, ~~~javascript, etc.
+  // Matches: ```typescript, ~~~javascript, ```c++, ```c#, etc.
   for (const match of code.matchAll(RE_CODE_FENCE)) {
     const lang = match[1].toLowerCase().trim()
     if (lang)

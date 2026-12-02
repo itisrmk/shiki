@@ -117,6 +117,12 @@ describe('guessEmbeddedLanguages', () => {
     expect(langs).toContain('python')
   })
 
+  it('detects markdown code block languages containing symbols', () => {
+    const code = '```c++\nint x;\n```\n```c#\nint x;\n```\n~~~f#\nlet x = 1\n~~~'
+    const langs = guessEmbeddedLanguages(code, undefined)
+    expect(langs).toEqual(['c++', 'c#', 'f#'])
+  })
+
   it('detects languages from LaTeX environments', () => {
     const code = '\\begin{equation}\\end{equation}\\begin{align}\\end{align}'
     const langs = guessEmbeddedLanguages(code, undefined)
